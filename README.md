@@ -10,6 +10,10 @@ Početni projekat za radionicu. Potreban je Node.js 24 ili noviji.
 
 ![FON Beleške: zaglavlje, tri kartice sa beleškama i podnožje](izgled-html-stranice.png)
 
+### Mobilni prikaz
+
+![FON Beleške na telefonu: kartice se ređaju jedna ispod druge](izgled-html-stranice-mobilni.png)
+
 ## Pokretanje
 
 U jednom terminalu, iz korena repozitorijuma:
