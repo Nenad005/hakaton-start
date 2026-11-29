@@ -32,4 +32,4 @@ npm ci
 npm run dev
 ```
 
-Otvori `http://localhost:5173`. API je na `http://localhost:3001/api/notes`.
+Otvori `http://localhost:5173`. API je na `http://localhost:3101/api/notes`.

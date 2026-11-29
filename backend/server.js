@@ -103,7 +103,7 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Greška na serveru.' });
 });
 
-const port = Number(process.env.PORT ?? 3001);
+const port = Number(process.env.PORT ?? 3101);
 app.listen(port, '127.0.0.1', () => {
   console.log(`Notes API: http://127.0.0.1:${port}/api/notes`);
 });
