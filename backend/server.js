@@ -4,13 +4,31 @@ import cors from 'cors';
 import express from 'express';
 
 const db = new DatabaseSync(fileURLToPath(new URL('./notes.sqlite', import.meta.url)));
-db.exec(`
-  CREATE TABLE IF NOT EXISTS notes (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT NOT NULL,
-    content TEXT NOT NULL
-  )
-`);
+db.exec('BEGIN IMMEDIATE');
+try {
+  const notesTable = db.prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name = 'notes'").get();
+  if (!notesTable) {
+    db.exec(`
+      CREATE TABLE notes (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL,
+        content TEXT NOT NULL
+      );
+
+      INSERT INTO notes (title, content) VALUES
+        ('Plan za hakaton', 'Podeli zadatke sa ekipom i zapiši šta treba da završimo do pauze.'),
+        ('Spisak za radionicu', 'Ponesi laptop, punjač i svesku za skice. Proveri da li radi Wi-Fi.'),
+        ('Ideja za projekat', 'Napravi stranicu na kojoj učenici mogu da razmenjuju udžbenike.'),
+        ('Provera na telefonu', 'Otvori stranicu na užem ekranu i proveri da li su dugmad čitljiva.'),
+        ('Priprema prezentacije', 'Izaberi jedan primer i pokaži kako ga korisnik prolazi od početka do kraja.'),
+        ('Pitanje za ekipu', 'Dogovorite se koji deo aplikacije želite da pokažete na završnoj prezentaciji.');
+    `);
+  }
+  db.exec('COMMIT');
+} catch (error) {
+  db.exec('ROLLBACK');
+  throw error;
+}
 
 const listNotes = db.prepare('SELECT id, title, content FROM notes ORDER BY id DESC');
 const getNote = db.prepare('SELECT id, title, content FROM notes WHERE id = ?');

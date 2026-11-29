@@ -4,7 +4,7 @@ Početni projekat za radionicu. Potreban je Node.js 24 ili noviji.
 
 - `html-css/` — prostor za prvi HTML i CSS primer.
 - `hakaton-react/` — prazan React + Vite projekat, sa četiri SVG ikonice u `public/icons/`.
-- `backend/` — Express API za beleške. SQLite baza se automatski kreira pri prvom pokretanju.
+- `backend/` — Express API za beleške. Pri prvom pokretanju kreira se SQLite baza sa šest probnih beleški.
 
 ## Pokretanje
 
