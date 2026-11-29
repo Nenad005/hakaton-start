@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #faf8f0;
+  color: #302a20;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.moj-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.moj-header {
+  background: #ffe495;
+  border-bottom: 1px solid #edd27f;
+  padding: 32px 20px;
+}
+
+.naziv {
+  max-width: 900px;
+  margin: 0;
+  font-size: 2rem;
+}
+
+.moj-body {
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.body-naslov {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dodaj-belesku {
+  padding: 8px 16px;
+  border: 1px solid #d6a839;
+  border-radius: 8px;
+  background: #ffda73;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.dodaj-belesku:hover {
+  background: #ffcc4d;
+}
+
+.forma-beleske {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+}
+
+.forma-beleske input,
+.forma-beleske textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #e5dcc4;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.forma-beleske button {
+  justify-self: start;
+}
+
+.beleske {
+  column-count: 1;
+  column-gap: 16px;
+}
+
+.beleska {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  padding: 18px;
+  border: 1px solid #e5dcc4;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 6px #302a2010;
+  overflow-wrap: anywhere;
+}
+
+.beleska p {
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+
+.akcije-beleske {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.dugme-ikona {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dugme-ikona:hover {
+  filter: brightness(0.94);
+}
+
+.dugme-ikona:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.izmeni {
+  background: #fff0b8;
+  border-color: #c89726;
+}
+
+.obrisi {
+  background: #fce0dc;
+  border-color: #d27a70;
+}
+
+.potvrdi {
+  background: #def2df;
+  border-color: #76a97b;
+}
+
+.otkazi {
+  background: #eeece9;
+  border-color: #a49d93;
+}
+
+.beleska p,
+.prazno,
+.moj-footer {
+  color: #625846;
+}
+
+.moj-footer {
+  margin-top: auto;
+  padding: 16px 20px;
+  border-top: 1px solid #e5dcc4;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.naslov-akcije {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.content {
+    width: 100%;
+    min-height: 1.5em;
+    resize: none;
+    font: inherit;
+    field-sizing: content;
+    border: none;
+}
+
+.unos-naslova {
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    opacity: 1;
+    font-size: 1.17em;
+    font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .beleske {
+    column-count: 3;
+  }
+}
