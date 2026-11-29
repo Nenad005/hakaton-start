@@ -6,6 +6,10 @@ Početni projekat za radionicu. Potreban je Node.js 24 ili noviji.
 - `hakaton-react/` — prazan React + Vite projekat, sa četiri SVG ikonice u `public/icons/`.
 - `backend/` — Express API za beleške. Pri prvom pokretanju kreira se SQLite baza sa šest probnih beleški.
 
+## Izgled gotove HTML stranice
+
+![FON Beleške: zaglavlje, tri kartice sa beleškama i podnožje](izgled-html-stranice.png)
+
 ## Pokretanje
 
 U jednom terminalu, iz korena repozitorijuma:
